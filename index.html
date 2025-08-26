@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Design</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'text-primary': '#1A202C',
+            'text-secondary': '#718096',
+            'dark-text-primary': '#F7FAFC',
+            'dark-text-secondary': '#A0AEC0',
+
+          },
+          fontFamily: {
+
+            sans: ['system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeInFromBottom {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-fade.is-visible {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .animate-fade-slow.is-visible {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .bg-gradient-light {
+      background-image: linear-gradient(to bottom, #c9cffb, white, #ffeaea);
+    }
+
+    .bg-gradient-dark {
+      background-image: linear-gradient(to bottom, #0f172a, #e2e8f0, #0f172a);
+    }
+  </style>
+</head>
+
+<body class=" relative bg-transparent  text-gray-900 dark:bg-gray-900 dark:text-gray-50 min-h-screen font-sans">
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <div class="bg-gradient-light dark:hidden w-full h-full"></div>
+    <div class="bg-gradient-dark dark:block w-full h-full hidden"></div>
+  </div>
+
+  <header class="py-4 px-8 flex items-center justify-between border-b border-gray-200 dark:border-gray-700">
+
+    <div class="flex items-center justify-between w-full gap-8 animate-fade-slow">
+
+
+      <img src="src/logo.png" alt="Narratives Finance Logo" class="h-[14] w-[14]" />
+
+
+      <nav class="flex hidden md:flex justify-evenly text-[25px] font-medium" style="column-gap: 150px;">
+
+        <div class="relative group">
+          <button
+            class="flex items-center text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+            About Narratives <span class="ml-1 text-base">&#9662;</span>
+          </button>
+          <div
+            class="absolute opacity-0 invisible transition-all duration-500 group-hover:opacity-100 group-hover:visible bg-white dark:bg-gray-800 shadow-lg rounded-md mt-2 py-2 w-52 z-10 border border-gray-200 dark:border-gray-700">
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Our
+              Vision</a>
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Benefits</a>
+          </div>
+        </div>
+
+
+        <div class="relative group">
+          <button
+            class="flex items-center text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Resources <span class="ml-1 text-base">&#9662;</span>
+          </button>
+          <div
+            class="absolute opacity-0 invisible transition-all duration-500 group-hover:opacity-100 group-hover:visible bg-white dark:bg-gray-800 shadow-lg rounded-md mt-2 py-2 w-52 z-10 border border-gray-200 dark:border-gray-700">
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Documentation</a>
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Blog</a>
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">FAQs</a>
+          </div>
+        </div>
+
+
+        <div class="relative group">
+          <button
+            class="flex items-center text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Products <span class="ml-1 text-base">&#9662;</span>
+          </button>
+          <div
+            class="absolute opacity-0 invisible transition-all duration-500 group-hover:opacity-100 group-hover:visible bg-white dark:bg-gray-800 shadow-lg rounded-md mt-2 py-2 w-52 z-10 border border-gray-200 dark:border-gray-700">
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Product
+              1</a>
+            <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Product
+              2</a>
+          </div>
+        </div>
+      </nav>
+
+
+      <div class="flex items-center space-x-4">
+        <button
+          class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm py-2 px-5 rounded-md shadow-md transition duration-300">
+          Launch App
+        </button>
+        <button id="toggleDarkMode" class="ml-2 text-xl">
+
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700 dark:hidden" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+
+          <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500 hidden dark:block"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h1M2 12h1m15.36 6.36l-.7.7M6.34 6.34l-.7-.7m12.72 0l-.7-.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+
+
+      </div>
+    </div>
+  </header>
+
+
+
+
+
+  <div
+    class="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg bg-white dark:bg-gray-900 p-8 md:p-12 w-[96%] mx-auto px-4 mt-10 animate-on-scroll">
+    <div class="text-center md:text-left md:w-1/2 mb-10 md:mb-0">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-gray-50">
+        Tokenizing The Most<br> Bullish Narratives
+      </h1>
+      <p class="text-lg md:text-xl text-gray-800 dark:text-gray-200 mb-8 max-w-lg mx-auto md:mx-0">
+        Decentralized Protocol For Narrative-Driven Index Funds. Never miss a rotation, Never miss a Pump.
+      </p>
+      <div
+        class="flex flex-col sm:flex-row items-center sm:justify-start space-y-4 sm:space-y-0 sm:space-x-4 w-full max-w-lg mx-auto md:mx-0">
+        <button
+          class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-md shadow-lg transition duration-300 w-full sm:w-auto">
+          Get Started
+        </button>
+        <a href="#"
+          class="text-blue-600 dark:text-blue-400 underline font-medium py-3 px-4 w-full sm:w-auto text-center sm:text-left">
+          Check out features
+        </a>
+      </div>
+    </div>
+
+    <div class="md:w-1/2 flex justify-center items-center mt-10 md:mt-0">
+      <img src="src/Frame.png" alt="Decentralized Narratives Crypto Network"
+        class="max-w-full h-auto w-full md:w-[600px] md:h-auto object-contain">
+    </div>
+  </div>
+  <section class="py-16   ">
+    <div class="w-[96%] mx-auto px-4 animate-on-scroll">
+      <h2 class="text-3xl font-bold text-center mb-10 text-gray-700 dark:text-gray-200">Featured Narratives</h2>
+      <div class="relative">
+        <div id="card-container"
+          class="card-container flex overflow-x-scroll snap-x snap-mandatory space-x-6 pb-4 scroll-smooth">
+          <!-- Card 1 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">Solana Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-Def</span>
+                  </div>
+                </div>
+
+                <img src="src/bluedesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Card 2 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">AI Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-AI</span>
+                  </div>
+                </div>
+
+                <img src="src/reddesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+
+            </div>
+          </div>
+
+
+          <!-- Card 3 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">MEME Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-MEME</span>
+                  </div>
+                </div>
+
+                <img src="src/bluedesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">EVM Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-EVM</span>
+                  </div>
+                </div>
+                <img src="src/bluedesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">DeFi Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-Defi</span>
+                  </div>
+                </div>
+                <img src="src/reddesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">DePin Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-DePin</span>
+                  </div>
+                </div>
+                <img src="src/bluedesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">GameFi Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-GameFi</span>
+                  </div>
+                </div>
+                <img src="src/reddesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 8-->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">RWA Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-RWA</span>
+                  </div>
+                </div>
+                <img src="src/bluedesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 9-->
+          <div class="flex-shrink-0 w-full md:w-1/3 snap-start">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 flex flex-col relative overflow-hidden border border-gray-200 dark:border-gray-700">
+
+
+              <div class="flex justify-between items-start w-full mb-4">
+                <div class="flex items-start">
+                  <img src="src/Ellipse 17.png" alt="Top Left Image" class="w-12 h-12 mb-2">
+                  <div class="flex flex-col ml-2">
+                    <span class="font-semibold text-lg text-gray-800 dark:text-gray-200">BRC20 Narrative</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">$N-BRC20</span>
+                  </div>
+                </div>
+                <img src="src/reddesign.png" alt="Decorative Frame" class="w-24 h-24 object-contain">
+              </div>
+
+
+              <div class="flex justify-between w-full text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <div class="flex flex-col items-start">
+                  <span class="font-medium">Price</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$480</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-medium">TVL</span>
+                  <span class="font-bold text-lg text-gray-900 dark:text-gray-100">$760,000</span>
+                </div>
+              </div>
+
+
+              <div class="w-full mb-4 text-left">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-400">Composition</span>
+                <div class="flex items-center mt-2 space-x-2">
+                  <img src="https://placehold.co/24x24/8A2BE2/FFFFFF?text=1" alt="Token 1" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FF6347/FFFFFF?text=2" alt="Token 2" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/3CB371/FFFFFF?text=3" alt="Token 3" class="w-6 h-6 rounded-full">
+                  <img src="https://placehold.co/24x24/FFA500/FFFFFF?text=4" alt="Token 4" class="w-6 h-6 rounded-full">
+                </div>
+              </div>
+
+
+              <div class="flex w-full justify-between items-start mb-4">
+                <img src="src/alltime.png" alt="Large Horizontal Image" class="w-28 h-auto object-contain">
+                <div class="flex flex-col items-end">
+                  <img src="src/stats.png" alt="Vertical Image" class="w-[150px] h-auto object-contain">
+                </div>
+              </div>
+
+
+              <button
+                class="bg-blue-700 text-white px-8 py-3 rounded-lg hover:opacity-90 transition w-full font-semibold">
+                See Details
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex justify-center mt-6 space-x-2">
+          <button class="tab-button w-3 h-3 rounded-full bg-blue-600 dark:bg-blue-600 focus:outline-none"
+            data-tab="0"></button>
+          <button class="tab-button w-3 h-3 rounded-full bg-gray-400 dark:bg-gray-600 focus:outline-none"
+            data-tab="1"></button>
+          <button class="tab-button w-3 h-3 rounded-full bg-gray-400 dark:bg-gray-600 focus:outline-none"
+            data-tab="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class=" w-[98%] mx-auto px-4">
+    <div class="w-[97%] mx-auto animate-on-scroll">
+      <div class="rounded-2xl border border-white p-8">
+        <h2 class="text-center font-inter font-medium text-text-primary dark:text-white text-5xl mb-8">
+
+          Narratives Ecosystem
+        </h2>
+
+        <div class="flex items-center justify-center gap-x-48 gap-y-8 flex-wrap animate-fade-slow">
+
+          <img src="src/ethereum.png" alt="Ethereum" class="h-16 block dark:hidden animate-fade"> <img
+            src="src/Dethereum.png" alt="Ethereum" class="h-16 hidden dark:block animate-fade"> <img src="src/pyth.png"
+            alt="Pyth" class="h-10 block dark:hidden animate-fade">
+          <img src="src/Dpyth.png" alt="Pyth" class="h-10 hidden dark:block animate-fade">
+
+
+          <img src="src/base.png" alt="Base" class="h-13 block dark:hidden animate-fade">
+          <img src="src/Dbase.png" alt="Base" class="h-13 hidden dark:block animate-fade">
+
+
+          <img src="src/wrapped.png" alt="Wrapped" class="h-18 block dark:hidden animate-fade">
+          <img src="src/Dwrapped.png" alt="Wrapped" class="h-18 hidden dark:block animate-fade">
+
+
+          <img src="src/uniswap.png" alt="Uniswap" class="h-18 block dark:hidden animate-fade">
+          <img src="src/Duniswap.png" alt="Uniswap" class="h-18 hidden dark:block animate-fade">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="w-[96%] mx-auto px-4">
+      <div
+        class="bg-blue-600 dark:bg-blue-800 rounded-2xl p-6 md:p-12 flex flex-col lg:flex-row items-center lg:justify-between text-white relative overflow-hidden border border-white shadow-lg animate-on-scroll">
+
+        <img src="src/Vector.png" alt="Background Pattern"
+          class="absolute top-0 left-0 w-[9.25rem] h-[15.25rem] opacity-70 pointer-events-none">
+
+        <div class="max-w-2xl text-center lg:text-left mt-8 lg:mt-20 lg:ml-20 px-4 sm:px-0">
+          <h2
+            class="font-montserrat font-bold text-white text-[32px] sm:text-[36px] md:text-[40px] md:text-6xl leading-tight mb-6">
+            Earn Up to 25% APY<br> Staking Narratives $N
+          </h2>
+          <p class="text-[18px] sm:text-[20px] md:text-2xl mb-8 max-w-lg mx-auto lg:mx-0">
+            Participate in the network and earn rewards by leveraging our built-in staking mechanism.
+            Narratives
+            Protocol encourages users to stake their assets.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+            <button
+              class="bg-white text-blue-600 hover:bg-gray-100 font-medium py-3 px-8 rounded-md shadow-lg transition duration-300 w-full sm:w-auto">
+              Buy $N
+            </button>
+            <a href="#"
+              class="border border-white hover:bg-white hover:text-blue-600 font-medium py-3 px-8 rounded-md transition duration-300 flex items-center justify-center w-full sm:w-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Docs
+            </a>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-full lg:w-1/2 flex justify-center lg:justify-end mt-8 lg:mt-0">
+          <div class="relative lg:left-18">
+            <img src="src/frame2.png" alt="Large Narratives Coin"
+              class="w-48 sm:w-64 md:w-72 lg:w-full h-auto object-contain">
+          </div>
+        </div>
+
+        <img src="src/clip.png" alt="Background Pattern Bottom Right"
+          class="absolute -bottom-16 -right-18 w-64 h-auto opacity-70 pointer-events-none z-0 rotate-15 hidden md:block lg:bottom-1 lg:right-1 lg:w-80">
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="py-16">
+    <div class="w-[96%] mx-auto px-4">
+      <div class="mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-text-primary dark:text-dark-text-primary mb-4">
+          Why Narratives protocol ?
+        </h2>
+        <p class="text-lg text-text-secondary dark:text-dark-text-secondary max-w-full">
+          Welcome to Narratives Protocol, a cutting-edge cryptocurrency protocol platform designed to
+          revolutionize the
+          way we interact with digital assets. Here's why Narratives Protocol stands out:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+        <div class="relative animate-on-scroll" style="animation-delay: 0s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl ring-1 ring-white -z-10">
+          </div>
+
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/ease.png" alt=" Ease Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2  ">
+              Diversify With Ease
+            </h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              Experience lightning-fast transaction speeds with our high-throughput architecture.
+              Narratives Protocol is
+              engineered to handle a large number of transactions per second, ensuring that you can
+              execute transactions
+              swiftly and efficiently.
+            </p>
+            <img src="src/downdesign.png" alt="Abstract Lines" class="absolute bottom-1 left-1 w-48 h-24 ">
+          </div>
+        </div>
+
+
+        <div class="relative animate-on-scroll" style="animation-delay: 0.2s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl border border-white -z-10">
+          </div>
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/reduce.png" alt="Reduce Risk Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2  ">Reduce
+              Risk</h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              Experience lightning-fast transaction speeds with our high-throughput architecture.
+              Narratives Protocol is
+              engineered to handle a large number of transactions per second, ensuring that you can
+              execute transactions
+              swiftly and efficiently.
+            </p>
+            <img src="src/updesign.png" alt="Abstract Lines" class="absolute top-1 right-1 w-48 h-24 ">
+          </div>
+        </div>
+
+        <div class="relative animate-on-scroll" style="animation-delay: 0.4s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl border border-white -z-10">
+          </div>
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/expousre.png" alt="Exposure to Upside Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2  ">Exposure
+              to Upside
+            </h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              As the demand for blockchain technology grows, Narratives Protocol scales effortlessly to
+              meet the
+              evolving needs of its users. Enjoy a scalable infrastructure that adapts to increasing
+              transaction volumes
+              without compromising performance.
+            </p>
+            <img src="src/downdesign.png" alt="Abstract Lines" class=" absolute bottom-1 left-1 w-48 h-24 ">
+          </div>
+        </div>
+
+        <div class="relative animate-on-scroll" style="animation-delay: 0.6s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl border border-white -z-10">
+          </div>
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/goverance.png" alt="Governance Token Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2 ">
+              Governance Token</h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              Narratives Holders will be able to vote on key decisions such as asset allocation and new
+              asset
+              onboarding. Narratives is a decentralized index fund with rewards to all holders.
+            </p>
+            <img src="src/downdesign.png" alt="Abstract Lines" class="absolute bottom-1 left-1 w-48 h-24">
+          </div>
+        </div>
+
+        <div class="relative animate-on-scroll" style="animation-delay: 0.8s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl border border-white -z-10">
+          </div>
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/builtin.png" alt="Built-In Staking Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2 ">Built-In
+              Staking</h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              Participate in the network and earn rewards by leveraging our built-in staking Protocol. $N
+              stakers will
+              get protocol fees distributed directly into their wallet.
+            </p>
+            <img src="src/updesign.png" alt="Abstract Lines" class="absolute top-1 right-1 w-48 h-24">
+          </div>
+        </div>
+
+        <div class="relative animate-on-scroll" style="animation-delay: 1s;">
+          <div
+            class="absolute w-full h-full top-5 left-4 bg-gradient-to-r from-foundation-blue-light/50 to-transparent rounded-2xl border border-white -z-10">
+          </div>
+
+          <div
+            class="feature-card bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 md:p-8 pt-10 pb-10 flex flex-col justify-start items-start relative overflow-hidden min-h-[420px] md:min-h-[460px] lg:min-h-[500px] ">
+            <div>
+              <img src="src/lowfees.png" alt="Low Fees Icon" class="h-18 w-24">
+            </div>
+            <h3 class="font-semibold text-2xl text-text-primary dark:text-dark-text-primary mb-2 ">Low Fees
+            </h3>
+            <p class="text-text-secondary dark:text-dark-text-secondary text-sm ">
+              Narratives Protocol prioritizes cost-effectiveness by offering low transaction fees. Say
+              goodbye to
+              exorbitant fees and. Enjoy the benefits of a cost-efficient platform that makes blockchain
+              technology
+              accessible to a broader audience.
+            </p>
+            <img src="src/downdesign.png" alt="Abstract Lines" class="absolute bottom-1 left-1 w-48 h-24">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-[#0525FF] text-white py-16 px-4 ">
+    <div
+      class="w-[96%] mx-auto  flex flex-col md:flex-row justify-between space-y-12 md:space-y-0 md:space-x-8 animate-on-scroll">
+
+      <div class="md:w-1/3 flex flex-col items-start text-left space-y-4">
+        <div class="flex items-center space-x-2">
+          <img src="src/logo.png" alt="Logo" class="h-18 w-18" />
+        </div>
+        <p class="text-gray-200 text-[18px] max-w-xs">
+          Infrastructure for creating, automating, managing and tracking on-chain funds.
+        </p>
+      </div>
+
+      <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+        <div class="text-left flex">
+          <div>
+            <ul class="space-y-2 pr-4 hidden md:block">
+              <li><a href="#" class="hover:underline text-gray-200"><i class="fab fa-linkedin text-lg"></i></a></li>
+              <li><a href="#" class="hover:underline text-gray-200"><i class="fab fa-twitter-square text-lg"></i></a>
+              </li>
+              <li><a href="#" class="hover:underline text-gray-200"><i class="fab fa-instagram text-lg"></i></a></li>
+              <li><a href="#" class="hover:underline text-gray-200"><i class="fab fa-youtube-square text-lg"></i></a>
+              </li>
+              <li><a href="#" class="hover:underline text-gray-200"><i class="fab fa-facebook-square text-lg"></i></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-[20px] font-bold mb-4">Property</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="hover:underline text-gray-200">Learning Modules</a></li>
+              <li><a href="#" class="hover:underline text-gray-200">Partnership</a></li>
+              <li><a href="#" class="hover:underline text-gray-200">Watch demo</a></li>
+              <li><a href="#" class="hover:underline text-gray-200">Event</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-left">
+          <h3 class="text-[20px] font-bold mb-4">About</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline text-gray-200">Our Company</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">Career</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">Investors Relations</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">Social Impact</a></li>
+          </ul>
+        </div>
+
+        <div class="text-left">
+          <h3 class="text-[20px] font-bold mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline text-gray-200">Contact</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">Give feedback</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">System status</a></li>
+            <li><a href="#" class="hover:underline text-gray-200">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+
+  <script>
+    const toggleBtn = document.getElementById('toggleDarkMode');
+    const htmlElement = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      htmlElement.classList.toggle('dark');
+
+      if (htmlElement.classList.contains('dark')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlElement.classList.add('dark');
+    }
+
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(section => {
+      observer.observe(section);
+    });
+
+    document.querySelectorAll('.animate-fade, .animate-fade-slow').forEach(element => {
+      observer.observe(element);
+    });
+    // Slider functionality
+    const slider = document.getElementById("slider");
+    const dots = document.querySelectorAll(".slider-dot");
+
+    function goToSlide(index) {
+      const slideWidth = slider.clientWidth;
+
+      slider.style.transform = `translateX(-${index * slideWidth}px)`;
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("bg-blue-500", i === index);
+        dot.classList.toggle("bg-gray-500", i !== index);
+      });
+    }
+
+    const cardContainer = document.getElementById("card-container");
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const cards = document.querySelectorAll(".card-container > div");
+
+    function updateTabIndicator() {
+      if (!cardContainer || cards.length === 0) return;
+
+      const scrollLeft = cardContainer.scrollLeft;
+      const firstCard = cards[0];
+      const cardWidth = firstCard.offsetWidth;
+      const gap = 24;
+
+      let visibleCards = 1;
+      if (window.innerWidth >= 768) {
+        visibleCards = 3;
+      }
+
+      const scrollPositionPerTab = cardWidth * visibleCards + gap * (visibleCards - 1);
+      let activeTab = Math.round(scrollLeft / scrollPositionPerTab);
+
+      if (activeTab >= tabButtons.length) {
+        activeTab = tabButtons.length - 1;
+      }
+      if (activeTab < 0) {
+        activeTab = 0;
+      }
+
+      tabButtons.forEach((button, index) => {
+        if (index === activeTab) {
+          button.classList.add("bg-blue-600", "dark:bg-blue-600");
+          button.classList.remove("bg-gray-400", "dark:bg-gray-600");
+        } else {
+          button.classList.remove("bg-blue-600", "dark:bg-blue-600");
+          button.classList.add("bg-gray-400", "dark:bg-gray-600");
+        }
+      });
+    }
+
+    cardContainer.addEventListener("scroll", () => {
+      updateTabIndicator();
+    });
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        const firstCard = cards[0];
+        const cardWidth = firstCard.offsetWidth;
+        const gap = 24;
+
+        let visibleCards = 1;
+        if (window.innerWidth >= 768) {
+          visibleCards = 3;
+        }
+        const scrollPositionPerTab = cardWidth * visibleCards + gap * (visibleCards - 1);
+        cardContainer.scrollLeft = index * scrollPositionPerTab;
+      });
+    });
+
+    window.addEventListener("load", updateTabIndicator);
+    window.addEventListener("resize", updateTabIndicator);
+  </script>
+
+
+</body>
+
+</html>
